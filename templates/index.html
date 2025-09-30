@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Heart Disease Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            background-color: #f2f4f7;
+            font-family: 'Segoe UI', sans-serif;
+            padding: 30px;
+        }
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+        input[type="submit"] {
+            background-color: #007BFF;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+        img {
+            display: block;
+            margin: 0 auto 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" width="100">
+        <h1>🩺 Heart Disease Prediction</h1>
+
+        <form method="POST" action="/predict">
+            <input type="number" name="age" placeholder="Age" required>
+            <input type="number" name="sex" placeholder="Sex (1=Male, 0=Female)" required>
+            <input type="number" name="cp" placeholder="Chest Pain Type (0-3)" required>
+            <input type="number" name="trestbps" placeholder="Resting Blood Pressure" required>
+            <input type="number" name="chol" placeholder="Cholesterol" required>
+            <input type="number" name="fbs" placeholder="Fasting Blood Sugar > 120 mg/dl (1 = true; 0 = false)" required>
+            <input type="number" name="restecg" placeholder="Resting ECG (0-2)" required>
+            <input type="number" name="thalach" placeholder="Maximum Heart Rate Achieved" required>
+            <input type="number" name="exang" placeholder="Exercise Induced Angina (1 = yes; 0 = no)" required>
+            <input type="number" name="oldpeak" placeholder="Oldpeak (ST depression)" step="any" required>
+            <input type="number" name="slope" placeholder="Slope of ST (0-2)" required>
+            <input type="number" name="ca" placeholder="Number of Major Vessels (0-3)" required>
+            <input type="number" name="thal" placeholder="Thal (1 = Normal, 2 = Fixed Defect, 3 = Reversible Defect)" required>
+
+            <input type="submit" value="Predict">
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Heart Disease Prediction Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            max-width: 700px;
+            margin: auto;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #004080;
+        }
+        h2 {
+            color: #007B7F;
+        }
+        img {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-top: 15px;
+            width: 100%;
+        }
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            color: #007BFF;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .back-btn {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🩺 Prediction Result</h1>
+        <h2>{{ prediction }}</h2>
+        <p>Confidence: <strong>{{ confidence }}%</strong></p>
+
+        <hr>
+
+        <h3>SHAP Summary Plot</h3>
+        <img src="{{ url_for('static', filename='shap_summary.png') }}" alt="SHAP Summary Plot">
+
+        <h3>SHAP Force Plot</h3>
+        <a href="{{ url_for('static', filename='shap_force_plot.html') }}" target="_blank">👉 View Force Plot in New Tab</a>
+
+        <div class="back-btn">
+            <a href="{{ url_for('home') }}">← Back to Form</a>
+        </div>
+    </div>
+</body>
+</html>
+
